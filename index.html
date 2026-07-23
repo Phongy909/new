@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM ALERT</title>
+    <style>
+        body {
+            background-color: black;
+            color: #ff0000;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+            user-select: none;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: blink 1s infinite;
+        }
+        p {
+            font-size: 1.5rem;
+            color: white;
+        }
+        .btn {
+            margin-top: 30px;
+            padding: 15px 30px;
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>⚠️ SYSTEM BREACH DETECTED ⚠️</h1>
+    <p>CRITICAL ERROR: Unauthorized access to local drive C:\</p>
+    <p>Click below to attempt emergency system recovery.</p>
+    
+    <button class="btn" onclick="startPrank()">RECOVER SYSTEM</button>
+
+    <script>
+        function startPrank() {
+            // Request full screen to look more realistic
+            let elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen();
+            } else if (elem.webkitRequestFullscreen) { /* Safari */
+                elem.webkitRequestFullscreen();
+            } else if (elem.msRequestFullscreen) { /* IE11 */
+                elem.msRequestFullscreen();
+            }
+
+            // Trigger alert loops
+            setTimeout(() => {
+                alert("Downloading malware package... 10%");
+                alert("Downloading malware package... 45%");
+                alert("Downloading malware package... 99%");
+                alert("Just kidding! You've been pranked. Close this tab to exit.");
+            }, 500);
+        }
+    </script>
+
+</body>
+</html>
